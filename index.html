@@ -41,7 +41,7 @@ btn.onclick=async()=>{
       try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x1159'}]});}
       catch(e){await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:'0x1159',chainName:'LitVM LiteForge',nativeCurrency:{name:'zkLTC',symbol:'zkLTC',decimals:18},rpcUrls:['https://rpc.testnet.liteforge.zeeve.net/'],blockExplorerUrls:['https://explorer.testnet.liteforge.zeeve.net/']}]});}
     }
-    const signer=await provider.getSigner();
+    const provider2=new ethers.BrowserProvider(window.ethereum); const signer=await provider2.getSigner();
     const addr=await signer.getAddress();
     say('Wallet: '+addr+'<br>Deploy Leander (LNDR), konfirmasi di wallet...');
     const factory=new ethers.ContractFactory([],BYTECODE,signer);
